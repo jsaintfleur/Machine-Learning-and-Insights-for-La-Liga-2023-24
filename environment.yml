@@ -1,0 +1,19 @@
+name: la-liga-intelligence
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - plotly
+  - streamlit
+  - folium
+  - shap
+  - xgboost
+  - lightgbm
+  - joblib
+  - jupyter
+  - ipykernel

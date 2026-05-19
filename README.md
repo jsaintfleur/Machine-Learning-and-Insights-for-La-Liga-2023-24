@@ -4,6 +4,79 @@
 
 ![La Liga 2023/24](laliga-2023-2024.jpg)
 
+## La Liga Intelligence Dashboard
+
+This repository now includes a local dashboard prototype for exploring the 2023/24 La Liga season as a football intelligence product.
+
+Run it from the repository root:
+
+```bash
+python3 -m http.server 8765
+```
+
+Then open:
+
+```text
+http://127.0.0.1:8765/dashboard/index.html
+```
+
+The dashboard currently includes:
+
+- Season KPI cards for champion, xG leader, points overperformance, and defensive leader.
+- Team comparison views for actual points vs expected points, attacking output, and defensive efficiency.
+- Player analytics for goals vs xG, top finishers, and top creators.
+- A match prediction concept using pre-match style signals instead of final-score leakage.
+- A stadium view using the existing La Liga stadium coordinates.
+
+Build the processed intelligence tables:
+
+```bash
+python3 src/data/build_intelligence_tables.py
+```
+
+Processed outputs:
+
+- `data/processed/team_intelligence.csv`
+- `data/processed/player_intelligence.csv`
+- `data/processed/match_intelligence.csv`
+- `data/processed/match_model_features.csv`
+- `data/processed/football_data_uk_laliga_matches.csv`
+- `data/processed/football_data_uk_team_summary.csv`
+
+Important modeling note: production match prediction should only use information available before kickoff. Final score, match xG, points earned, and match goal difference are post-match fields and should not be used as predictive features.
+
+Train the leakage-safe starter model after installing requirements:
+
+```bash
+python3 src/models/train_match_outcome.py
+```
+
+Current chronological holdout results:
+
+| Model | Accuracy | Macro F1 | Log Loss |
+|---|---:|---:|---:|
+| Majority baseline | 0.421 | 0.198 | 20.867 |
+| Logistic regression | 0.347 | 0.311 | 1.527 |
+| Random forest | 0.516 | 0.481 | 1.024 |
+
+See `reports/model_evaluation.md` for the full evaluation.
+
+Poisson goal model add-on:
+
+```bash
+python3 src/models/generate_poisson_baseline.py
+```
+
+This creates `models/goal_model_holdout_predictions.csv`, which powers the dashboard's Match Prediction goal model view with predicted goals, most likely scoreline, over 2.5 probability, and both-teams-to-score probability.
+
+Build external Football-Data.co.uk enrichment tables:
+
+```bash
+python3 src/data/build_external_football_data.py
+```
+
+These tables power the dashboard's Market section with four seasons of match stats and normalized betting-market expectations.
+
 ### Final Standings: La Liga 2023/24 Season
 
 The table below shows the final standings for all 20 teams based on their performance across 38 matches in the 2023/24 La Liga season:

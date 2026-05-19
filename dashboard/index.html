@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La Liga Intelligence Hub</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="Dashboard navigation">
+        <div class="brand">La Liga Intelligence</div>
+        <div class="navlinks">
+          <a href="#teams">Teams</a>
+          <a href="#players">Players</a>
+          <a href="#predictor">Predictor</a>
+          <a href="#market">Market</a>
+          <a href="#stadiums">Stadiums</a>
+        </div>
+      </nav>
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">2023/24 football performance analytics</p>
+          <h1>La Liga Intelligence Hub</h1>
+          <p class="lede">Explore team strength, xG overperformance, player contribution, match outcome signals, and stadium context from a single product-style dashboard.</p>
+        </div>
+        <div class="hero-panel">
+          <label for="team-focus">Focus team</label>
+          <select id="team-focus"></select>
+          <div class="team-snapshot" id="team-snapshot"></div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="kpi-grid" id="kpi-grid" aria-label="Season summary"></section>
+
+      <section class="section-grid" id="teams">
+        <div class="section-heading">
+          <p class="eyebrow">Team comparison</p>
+          <h2>Strength, style, and overperformance</h2>
+        </div>
+        <div class="toolbar">
+          <label>Team A<select id="team-a"></select></label>
+          <label>Team B<select id="team-b"></select></label>
+        </div>
+        <article class="panel wide">
+          <div class="panel-title">Actual points vs expected points</div>
+          <div id="points-chart" class="chart"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Attacking output</div>
+          <div id="attack-chart" class="chart"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Defensive efficiency</div>
+          <div id="defense-chart" class="chart"></div>
+        </article>
+        <article class="panel wide">
+          <div class="panel-title">Team style map: attacking threat vs defensive resistance</div>
+          <div id="style-map" class="chart"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Overperformance leaderboard</div>
+          <div id="overperformance-table" class="table-wrap"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Scouting report</div>
+          <div id="team-report" class="report-card"></div>
+        </article>
+      </section>
+
+      <section class="section-grid" id="players">
+        <div class="section-heading">
+          <p class="eyebrow">Player analytics</p>
+          <h2>Finishers and creators</h2>
+        </div>
+        <div class="toolbar">
+          <label>Player team<select id="player-team"></select></label>
+          <label>Minimum minutes<input id="min-minutes" type="number" min="0" step="100" value="900"></label>
+        </div>
+        <article class="panel wide">
+          <div class="panel-title">Goal output vs expected goals</div>
+          <div id="player-xg-chart" class="chart"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Top finishers</div>
+          <div id="finishers-table" class="table-wrap"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Top creators</div>
+          <div id="creators-table" class="table-wrap"></div>
+        </article>
+        <article class="panel wide">
+          <div class="panel-title">Role-aware player board</div>
+          <div id="player-board" class="table-wrap"></div>
+        </article>
+      </section>
+
+      <section class="section-grid" id="predictor">
+        <div class="section-heading">
+          <p class="eyebrow">Match prediction concept</p>
+          <h2>Leakage-free pre-match signal demo</h2>
+        </div>
+        <div class="toolbar">
+          <label>Home<select id="home-team"></select></label>
+          <label>Away<select id="away-team"></select></label>
+          <label>Poisson fixture<select id="poisson-fixture"></select></label>
+        </div>
+        <article class="panel wide">
+          <div class="panel-title">Outcome probabilities</div>
+          <div class="probabilities" id="probabilities"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Goal model</div>
+          <div id="goal-model-card" class="report-card"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Signal explanation</div>
+          <div id="signal-list" class="signal-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Recent scoring environment</div>
+          <div id="goals-trend" class="chart small-chart"></div>
+        </article>
+      </section>
+
+      <section class="section-grid" id="market">
+        <div class="section-heading">
+          <p class="eyebrow">Market and match-stat history</p>
+          <h2>Four-season La Liga benchmark</h2>
+        </div>
+        <div class="toolbar">
+          <label>Season<select id="market-season"></select></label>
+        </div>
+        <article class="panel wide">
+          <div class="panel-title">Points vs market expected points</div>
+          <div id="market-chart" class="chart"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Market overperformers</div>
+          <div id="market-over-table" class="table-wrap"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Shot volume leaders</div>
+          <div id="shot-volume-table" class="table-wrap"></div>
+        </article>
+      </section>
+
+      <section class="section-grid" id="stadiums">
+        <div class="section-heading">
+          <p class="eyebrow">Stadium view</p>
+          <h2>Geography, capacity, and home context</h2>
+        </div>
+        <article class="panel wide">
+          <div class="panel-title">La Liga stadium map</div>
+          <div id="stadium-map" class="map"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">Executive summary</div>
+          <div class="summary-list">
+            <p><strong>Best portfolio story:</strong> compare actual outcomes to xG/xPoints to separate sustainable strength from finishing variance.</p>
+            <p><strong>Modeling guardrail:</strong> use rolling pre-match features only. Final score, match xG, and points earned are labels or post-match diagnostics.</p>
+            <p><strong>Next product layer:</strong> ship calibrated match probabilities and SHAP explanations from a trained model.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
